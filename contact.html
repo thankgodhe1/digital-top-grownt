@@ -1,0 +1,435 @@
+<!DOCTYPE index.php>
+<index.php lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.svg">
+    <title>Home - Digital-grownt</title>
+    <!-- bootstrap min css -->
+    <link rel="stylesheet preload" href="assets/css/plugins/fontawesome-6.css" as="style">
+    <link rel="stylesheet preload" href="assets/css/plugins/unicons.css" as="style">
+    <link rel="stylesheet preload" href="assets/css/plugins/swiper.min.css" as="style">
+    <link rel="stylesheet preload" href="assets/css/vendor/metismenu.css" as="style">
+    <link rel="stylesheet preload" href="assets/css/vendor/bootstrap.min.css" as="style">
+    <!-- custom css style -->
+    <link rel="stylesheet preload" href="assets/css/style.css" as="style">
+</head>
+
+<body class="dark-version">
+
+    
+<!-- rts header area start -->
+    <header class="header-one header--sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="header-main-wrapper">
+                        <a href="/" class="logo">
+                            <img width="150px" src="images/logo.png" alt="logo">
+                        </a>
+                        <!-- nav -->
+                        <div class="nav-area-main d-xl-block d-lg-block d-md-none d-sm-none d-none">
+                            <nav>
+                                <ul>
+                                    <li class="">
+                                        <a class="links-main" href="/">Home</a>
+                                       
+                                    </li>
+                                    <li><a class="links-main" href="/#myTabContent">Pricing</a></li>
+                                    <li><a class="links-main" href="about.html">About Us</a></li>
+                                    <li><a class="links-main" href="contact.html">Contact Us</a></li>
+                                    <li><a class="links-main" href="privacy.html">Privacy</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <!-- nav end -->
+                        <div class="button-area">
+                            <a href="login.html" class="rts-btn btn-lonly mr--30">Sign in</a>
+                            <a href="register.html" class="rts-btn btn-blur">Get Started</a>
+                        </div>
+
+                        <div class="menu-btn d-xl-none d-lg-none d-md-block d-sm-block" id="menu-btn" style="margin-right:13px">
+                            <svg width="20" height="16" viewbox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect y="14" width="20" height="2" fill="#1F1F25"></rect>
+                                <rect y="7" width="20" height="2" fill="#1F1F25"></rect>
+                                <rect width="20" height="2" fill="#1F1F25"></rect>
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    const scrollLink = document.querySelectorAll('a[href^="#"]');
+    const contentDiv = document.getElementById("myTabContent");
+
+    scrollLink.forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            smoothScrollTo(contentDiv);
+        });
+    });
+
+    function smoothScrollTo(target) {
+        const startPosition = window.pageYOffset;
+        const targetPosition = target.getBoundingClientRect().top + startPosition;
+        const duration = 1000; // Adjust the duration as needed (in milliseconds)
+        let startTime;
+
+        function animation(currentTime) {
+            if (startTime === undefined) startTime = currentTime;
+            const timeElapsed = currentTime - startTime;
+            const scrollY = easeInOutCubic(timeElapsed, startPosition, targetPosition - startPosition, duration);
+            window.scrollTo(0, scrollY);
+
+            // Add a fade-in effect while scrolling
+            const opacity = (scrollY - startPosition) / (targetPosition - startPosition);
+            target.style.opacity = opacity;
+
+            if (timeElapsed < duration) requestAnimationFrame(animation);
+        }
+
+        function easeInOutCubic(t, b, c, d) {
+            t /= d / 2;
+            if (t < 1) return c / 2 * t * t * t + b;
+            t -= 2;
+            return c / 2 * (t * t * t + 2) + b;
+        }
+
+        requestAnimationFrame(animation);
+    }
+});
+
+    </script>
+    <!-- rts header area end -->    <!-- open up banner area start -->
+
+
+
+
+    <!-- rts breadcrumb area start-->
+    <div class="rts-bread-crumb-area bg_image">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-inne">
+                        <div class="title-area">
+                            <h1 class="bread-title">Contact Us</h1>
+                            <div class="inner-wrapper">
+                                <a href="index.html">Home</a>/
+                                <a href="#" class="active">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- rts breadcrumb area end -->
+
+
+    <div class="bg-smooth">
+        <!-- rts contact form are start -->
+        <div class="rts-contact-form-area rts-section-gap">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-4 col-md-12">
+                        <div id="form-messages"></div>
+                        <!-- left contact form -->
+                        <form id="contact-form" class="contact-page-form" action="https://themewant.com/products/php/Growntaffiliate/dark/mailer.php" method="post">
+                            <h3 class="title">Get In Touch</h3>
+                            <!-- ingle input start -->
+                            <div class="single-input">
+                                <label for="name">Your Name</label>
+                                <input id="name" name="name" type="text" placeholder="Enter you full name" required="">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <!-- single input end -->
+                            <!-- ingle input start -->
+                            <div class="single-input">
+                                <label for="email">Your Email Address</label>
+                                <input id="email" name="email" type="email" placeholder="support@digital-growntmarkets.com">
+                                <i class="fa-light fa-envelope"></i>
+                            </div>
+                            <!-- single input end -->
+                            <!-- ingle input start -->
+                            <div class="single-input">
+                                <label for="textarea">Enter Your Message</label>
+                                <textarea name="message" id="textarea" placeholder="Write here your details message"></textarea>
+                                <i class="fa-light fa-marker"></i>
+                            </div>
+                            <!-- single input end -->
+                            <button class="rts-btn btn-primary">Send Message</button>
+                        </form>
+                        <!-- left contact form end -->
+                    </div>
+                    <div class="col-lg-8 col-md-12">
+                        <div class="map-area-start">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d7302.196316307801!2d90.41794101531372!3d23.779518703573338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1684403774021!5m2!1sen!2sbd" height="520" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- rts contact form are end -->
+
+
+        <!-- contact single card area start -->
+        <div class="card-contact-page-area rts-section-gapBottom">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+                        <!-- single contact card area start -->
+                        <div class="single-card-area-wrapper">
+                            <h5 class="title">Sales</h5>
+                            <p class="dsic">Need help? Our support team is available to answer of 24x7</p>
+                            <a href="/cdn-cgi/l/email-protection#8cfff9fcfce3fef8cce8e5ebe5f8ede0a1eae5ebf8e3fce1edfee7e9f8ffa2efe3e1" class="rts-btn btn-primary">Talk To Us <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <!-- single contact card area end -->
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+                        <!-- single contact card area start -->
+                        <div class="single-card-area-wrapper">
+                            <h5 class="title">24X7 Support</h5>
+                            <p class="dsic">Need help? Our support team is available to answer of 24x7 
+                                <br>
+                                
+                                <a href="/cdn-cgi/l/email-protection#5c2f292c2c332e281c38353b35283d30713a353b28332c313d2e3739282f723f3331"><span class="__cf_email__" data-cfemail="b9caccc9c9d6cbcdf9ddd0ded0cdd8d594dfd0decdd6c9d4d8cbd2dccdca97dad6d4">[email&#160;protected]</span></a>
+                                <a href="/cdn-cgi/l/email-protection#e881868e87a88c818f819c8984c58e818f9c879885899a838d9c9bc68b8785"><span class="__cf_email__" data-cfemail="9af3f4fcf5dafef3fdf3eefbf6b7fcf3fdeef5eaf7fbe8f1ffeee9b4f9f5f7">[email&#160;protected]</span></a>
+
+                            </p>
+                            <a href="/cdn-cgi/l/email-protection#72010702021d000632161b151b06131e5f141b15061d021f1300191706015c111d1f" class="rts-btn btn-primary">Talk To Us <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <!-- single contact card area end -->
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+                        <!-- single contact card area start -->
+                        <div class="single-card-area-wrapper">
+                            <h5 class="title">Partnership</h5>
+                            <p class="dsic">Partner with us? Reach out and we'll explore all opportunities.</p>
+                            <a href="/cdn-cgi/l/email-protection#295a5c5959465b5d694d404e405d4845044f404e5d465944485b424c5d5a074a4644" class="rts-btn btn-primary">Talk To Us <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <!-- single contact card area end -->
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 col-12">
+                        <!-- single contact card area start -->
+                        <div class="single-card-area-wrapper">
+                            <h5 class="title">Request Demo</h5>
+                            <p class="dsic">Have an out of the box idea for a new AI Demo to add.</p>
+                            <a href="/cdn-cgi/l/email-protection#abd8dedbdbc4d9dfebcfc2ccc2dfcac786cdc2ccdfc4dbc6cad9c0cedfd885c8c4c6" class="rts-btn btn-primary">Talk To Us <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <!-- single contact card area end -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- contact single card area end -->
+    </div>
+
+
+
+    <!-- cta area start -->
+    <!-- cta area start -->
+    <div class="rts-cta-area rts-section-gapBottom  bg_faq">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="cta-main-wrapper bg_image">
+                        <div class="left">
+                            <h3 class="title">
+                                All set to  be  <br>
+                            a partner?
+                            </h3>
+                            <a href="register.html" class="rts-btn btn-primary">Get Started Now</a>
+                        </div>
+                        <div class="right">
+                            <img src="assets/images/cta/02.png" alt="cta-area">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- cta area end -->
+    <!-- cta area end -->
+
+
+     
+
+    <!-- rts footer area start -->
+    <div class="rts-footer-area  bg-footer footer-one">
+        <div class="container rts-section-gapTop pb--100 pb_sm--30">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- footer main wrapper -->
+                    <div class="footer-one-main-wrapper">
+                        <!-- single sized  footer  -->
+                        <div class="footer-singl-wized left-logo">
+                            <div class="head">
+                                <a href="#">
+                                    <img width="200px" src="images/logo.png" alt="logo">
+                                </a>
+                            </div>
+                            <div class="body">
+                                <p class="dsic">
+                                    Digital-grownt is a revolutionary platform that leverages Artificial Intelligence (AI) to simplify affiliate marketing. It offers AI-powered services for affiliate marketers, including the Affiliate Tier Bot, Affiliate Tier Bot Niche, and Affiliate Tier Bot eCommerce, to streamline marketing efforts.
+                                </p>
+                                <div class="social-style-two">
+                                    <ul>
+                                       <!-- <li><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                        <li><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+                                        <li><a href="#"><i class="fa-brands fa-behance"></i></a></li>
+                                        <li><a href="#"><i class="fa-brands fa-discord"></i></a></li>-->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- single sized  footer end -->
+                        <!-- single sized  footer  -->
+                        <div class="footer-singl-wized">
+                            <div class="head">
+                                <h6 class="title">Company</h6>
+                            </div>
+                            <div class="body">
+                                <ul class="menu">
+                                    <li><a href="about.html">About Us</a></li>
+                                    <li><a href="contact.html">Contact Us</a></li>
+                                    <li><a href="terms.html">Terms and Condition</a></li>
+                                    <li><a href="privacy.html">Privacy Policy</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- single sized  footer end -->
+                        <!-- single sized  footer  -->
+                     
+                        <!-- single sized  footer end -->
+                        <!-- single sized  footer  -->
+                        <div class="footer-singl-wized input-area">
+                            <div class="head">
+                                <h6 class="title">News & Update</h6>
+                            </div>
+                            <div class="body">
+                                <form action="#">
+                                    <div class="input-area-fill">
+                                        <input type="email" placeholder="Enter Your Email" required="">
+                                        <button> Subscribe</button>
+                                    </div>
+                                </form>
+                                <p class="disc">
+                                    Subscribe our newsletter for future updates. don’t worry we don’t spam your email address
+                                </p>
+                            </div>
+                        </div>
+                        <!-- single sized  footer end -->
+                    </div>
+                    <!-- footer main wrapper end -->
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- footer-copyright-area start -->
+                    <div class="copy-right-start-two">
+                        <p><a href="index.html" target="_blank">Digital-grownt ©</a> 2024. All Rights Reserved.</p>
+                        <ul>
+                            <li><a href="terms.html">Terms</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <!-- footer-copyright-area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- rts footer area end -->
+
+
+
+    <div id="anywhere-home" class="">
+    </div>
+
+    <!-- right switcher -->
+   
+    <!-- right switcher end -->
+
+    <!-- header style two -->
+    <div id="side-bar" class="side-bar header-two">
+        <button class="close-icon-menu"><i class="far fa-times"></i></button>
+
+        <!-- mobile menu area start -->
+        <div class="mobile-menu-main">
+            <nav class="nav-main mainmenu-nav mt--30">
+                <ul class="mainmenu metismenu" id="mobile-menu-active">
+                    <li class=" parent">
+                        <a href="index.html" class="main">Home</a>
+                    </li>
+                    <li class="parent">
+                        <a href="/#myTabContent" class="main">Pricing</a>
+                    </li>
+                    <li class="parent">
+                        <a href="about.html" class="main">About Us</a>
+                    </li>
+                    <li class="parent">
+                        <a href="contact.html" class="main">Contact</a>
+                    </li>
+                    <li class="parent">
+                        <a href="privacy.html" class="main">Privacy</a>
+                    </li>
+                </ul>
+            </nav>
+
+         
+        </div>
+        <!-- mobile menu area end -->
+    </div>
+    <!-- header style two End -->
+
+
+    <!-- rts backto top start -->
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewbox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 307.919;"></path>
+        </svg>
+    </div>
+    <!-- rts backto top end -->
+
+
+    <script src="assets/js/vendor/jquery.min.js" defer=""></script>
+    <script src="assets/js/vendor/metismenu.js" defer=""></script>
+    <script src="assets/js/plugins/bootstrap.min.js" defer=""></script>
+    <script src="assets/js/plugins/swiper.js" defer=""></script>
+    <script src="assets/js/plugins/contact.form.js" defer=""></script>
+    <script src="assets/js/main.js" defer=""></script>
+
+      <!-- <script type="text/javascript">
+     (function () {
+         var options = {
+             whatsapp: "", // WhatsApp number
+             call_to_action: "I need an assistant ON MY LIVE AFFILIATE ACCOUNT.....", // Call to action
+             position: "left", // Position may be 'right' or 'left'
+         };
+         var proto = document.location.protocol, host = "getbutton.io", url = proto + "//static." + host;
+         var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = url + '/widget-send-button/js/init.js';
+         s.onload = function () { WhWidgetSendButton.init(host, proto, options); };
+         var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+     })();
+</script> -->
+        
+
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="./js/convert/config.js"></script>
+<script src="./js/convert/visitor-beacon.js"></script>
+<script src="./js/convert/auth.js"></script>
+
+</body>
+
+
+</index.php>
